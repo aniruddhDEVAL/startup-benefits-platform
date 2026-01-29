@@ -1,3 +1,24 @@
-﻿node_modules
+﻿# dependencies
+node_modules
+**/node_modules
+
+# env files
 .env
 .env.local
+.env.*
+
+# mongodb memory server cache (IMPORTANT)
+server/node_modules/.cache
+
+# logs
+npm-debug.log*
+pnpm-debug.log*
+
+# build
+.next
+dist
+build
+
+# vercel
+.vercel
+type .gitignore
