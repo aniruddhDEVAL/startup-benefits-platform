@@ -15,10 +15,10 @@ export async function GET(
         }
         return NextResponse.json(deal);
     } catch (err: any) {
-        console.error(err);
+        console.error(`API Error (GET /deals/${req.url.split('/').pop()}):`, err);
         if (err.kind === 'ObjectId') {
             return NextResponse.json({ msg: 'Deal not found' }, { status: 404 });
         }
-        return NextResponse.json({ msg: 'Server error' }, { status: 500 });
+        return NextResponse.json({ msg: 'Server error', error: err.message }, { status: 500 });
     }
 }

@@ -26,7 +26,7 @@ export async function POST(req: NextRequest) {
             user: { id: user.id, email: user.email, isVerified: user.isVerified }
         });
     } catch (err: any) {
-        console.error(err);
-        return NextResponse.json({ msg: 'Server error' }, { status: 500 });
+        console.error('API Error (Login):', err);
+        return NextResponse.json({ msg: 'Server error', error: err.message }, { status: 500 });
     }
 }

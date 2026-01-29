@@ -52,7 +52,7 @@ export async function POST() {
         await Deal.insertMany(deals);
         return NextResponse.json({ msg: 'Database seeded successfully' });
     } catch (err: any) {
-        console.error(err);
-        return NextResponse.json({ msg: 'Server error during seeding' }, { status: 500 });
+        console.error('Seed Error:', err);
+        return NextResponse.json({ msg: 'Server error during seeding', error: err.message }, { status: 500 });
     }
 }
